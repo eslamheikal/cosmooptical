@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Products - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="products.html" class="logo">
+        <span>👓</span>
+        <span>Cosmo Optical</span>
+      </a>
+      <a href="cart.html" class="cart-icon">
+        <span>🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container" style="padding-top: 24px;">
+    <h1 class="page-title" style="margin-bottom: 24px;">Products</h1>
+
+    <div class="products-header">
+      <div class="products-header-left">
+        <button class="filter-btn">
+          <span>☰</span>
+          <span>Filter</span>
+        </button>
+      </div>
+      <div class="products-header-right">
+        <div class="sort-wrapper">
+          <span class="sort-label">Sort by:</span>
+          <select class="sort-select">
+            <option>Alphabetically, A-Z</option>
+            <option>Alphabetically, Z-A</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+          </select>
+        </div>
+        <span class="products-count" id="productsCount">6 products</span>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- Products will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    Product added to cart successfully!
+  </div>
+
+  <script>
+    // Products Data
+    const products = [
+      {
+        id: 1,
+        name: "Classic Prescription Glasses",
+        description: "Modern prescription glasses with elegant classic design, suitable for daily use",
+        price: 1200,
+        image: "👓"
+      },
+      {
+        id: 2,
+        name: "Monthly Contact Lenses",
+        description: "Comfortable monthly contact lenses that provide clear vision",
+        price: 800,
+        image: "🔍"
+      },
+      {
+        id: 3,
+        name: "Luxury Sunglasses",
+        description: "Modern sunglasses with UV protection",
+        price: 1500,
+        image: "🕶️"
+      },
+      {
+        id: 4,
+        name: "Multifocal Lenses",
+        description: "Multifocal lenses for reading and distance vision in one pair",
+        price: 2000,
+        image: "🔬"
+      },
+      {
+        id: 5,
+        name: "Sports Resistant Glasses",
+        description: "Sports glasses resistant to impacts with full eye protection",
+        price: 1800,
+        image: "⚽"
+      },
+      {
+        id: 6,
+        name: "Daily Contact Lenses",
+        description: "Daily contact lenses, comfortable and safe",
+        price: 600,
+        image: "👁️"
+      }
+    ];
+
+    // Add to cart function (called from button)
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (product) {
+        addProductToCart(product);
+      }
+    }
+
+    // Render Products
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = products.map(product => `
+        <div class="product-card">
+          <div class="product-image">${product.image}</div>
+          <div class="product-info">
+            <div class="product-name">${product.name}</div>
+            <div class="product-price">${product.price.toLocaleString('en-US')} SAR</div>
+            <div class="product-actions">
+              <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      // Update products count
+      document.getElementById('productsCount').textContent = `${products.length} products`;
+    }
+
+    // View product (simple alert for now)
+    function viewProduct(productId) {
+      const product = products.find(p => p.id === productId);
+      if (product) {
+        alert(`${product.name}\n\n${product.description}\n\nPrice: ${product.price.toLocaleString('en-US')} SAR`);
+      }
+    }
+
+    // Initialize
+    renderProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>

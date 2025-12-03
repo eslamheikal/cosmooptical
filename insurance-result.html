@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>فاتورة التأمين - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1e293b, #020617);
+      color: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      width: 100%;
+      background: radial-gradient(circle at top left, #1e293b, #020617);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.9);
+      padding: 28px 24px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .wrapper {
+        padding: 32px 40px;
+      }
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22c55e, #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-block h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .title-block p {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .header-right {
+      text-align: left;
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.2);
+      color: #a5f3fc;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .pill.approved {
+      background: rgba(22, 163, 74, 0.25);
+      color: #bbf7d0;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .invoice {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .invoice {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .line-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      align-items: center;
+    }
+
+    .line-item span:first-child {
+      color: #9ca3af;
+    }
+
+    .line-item span:last-child {
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0), rgba(148, 163, 184, 0.7), rgba(148, 163, 184, 0));
+      margin: 16px 0;
+    }
+
+    .highlight-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(15, 118, 110, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .highlight-row.full-coverage {
+      background: rgba(22, 163, 74, 0.3);
+      border-color: rgba(34, 197, 94, 0.8);
+    }
+
+    .highlight-row span:first-child {
+      color: #bbf7d0;
+      font-weight: 500;
+    }
+
+    .highlight-row span:last-child {
+      font-weight: 700;
+      font-size: 18px;
+      color: #bbf7d0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(37, 99, 235, 0.2);
+      color: #bfdbfe;
+      margin-bottom: 12px;
+    }
+
+    .status-msg {
+      font-size: 14px;
+      color: #e5e7eb;
+      line-height: 1.8;
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.3), rgba(8, 47, 73, 0.6));
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px dashed rgba(129, 140, 248, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .status-msg.full-coverage {
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.3), rgba(5, 46, 22, 0.6));
+      border-color: rgba(34, 197, 94, 0.8);
+    }
+
+    .status-msg strong {
+      color: #bfdbfe;
+    }
+
+    .status-msg.full-coverage strong {
+      color: #bbf7d0;
+    }
+
+    .side-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: #e5e7eb;
+      margin-bottom: 16px;
+    }
+
+    .badge.approved {
+      background: rgba(22, 163, 74, 0.2);
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
+    }
+
+    .steps {
+      font-size: 13px;
+      color: #cbd5f5;
+      margin-bottom: 16px;
+    }
+
+    .steps ol {
+      padding-right: 20px;
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+      line-height: 1.7;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      border-radius: 12px;
+      border: none;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button.primary {
+      background: #22c55e;
+      color: #022c22;
+      box-shadow: 0 8px 18px rgba(34, 197, 94, 0.7);
+    }
+
+    button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(34, 197, 94, 0.8);
+    }
+
+    button.secondary {
+      background: rgba(15, 23, 42, 1);
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    button.secondary:hover {
+      background: rgba(30, 41, 59, 1);
+    }
+
+    .coverage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .coverage-badge.partial {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .coverage-badge.full {
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .amount-large {
+      font-size: 24px;
+      font-weight: 700;
+      color: #22c55e;
+      margin-top: 8px;
+    }
+
+    .zero-amount {
+      font-size: 20px;
+      font-weight: 700;
+      color: #bbf7d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo"><span>👓</span></div>
+        <div class="title-block">
+          <h1>فاتورة التأمين</h1>
+          <p>نتيجة مراجعة شركة التأمين وتفاصيل التغطية</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pill approved" id="statusPill">
+          <span class="pill-dot"></span>
+          <span id="pillText">تمت الموافقة مع تغطية جزئية (50٪)</span>
+        </div>
+        <div>طلب رقم: <strong id="orderIdDisplay">#98231</strong></div>
+        <div id="orderDateDisplay">تاريخ الطلب: 27 نوفمبر 2025</div>
+      </div>
+    </header>
+
+    <section class="invoice">
+      <!-- Left: Invoice details -->
+      <div class="card">
+        <div class="tag">تفاصيل الفاتورة</div>
+
+        <div class="line-item">
+          <span>اسم العميل</span>
+          <span id="customerName">أحمد محمد</span>
+        </div>
+        <div class="line-item">
+          <span>رقم الهوية</span>
+          <span id="nationalIdDisplay">*********1234</span>
+        </div>
+        <div class="line-item">
+          <span>شركة التأمين</span>
+          <span id="insuranceCompanyDisplay">MedCare</span>
+        </div>
+        <div class="line-item">
+          <span>إجمالي تكلفة المنتج</span>
+          <span id="totalAmount">2,000 جنيه</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="line-item">
+          <span>نسبة تغطية التأمين</span>
+          <span id="coveragePercent">50٪ من قيمة الطلب</span>
+        </div>
+        <div class="line-item">
+          <span>المبلغ الذي ستدفعه شركة التأمين</span>
+          <span id="coverageAmount" style="color: #22c55e;">1,000 جنيه</span>
+        </div>
+        <div class="line-item">
+          <span>المبلغ المطلوب من العميل</span>
+          <span id="customerAmount" style="color: #fbbf24;">1,000 جنيه</span>
+        </div>
+
+        <div class="highlight-row" id="summaryRow">
+          <span>المبلغ المطلوب من العميل</span>
+          <span id="summaryValue">1,000 جنيه</span>
+        </div>
+
+        <div class="coverage-badge partial" id="coverageBadge">
+          <span>📊</span>
+          <span>تغطية جزئية: 50٪</span>
+        </div>
+      </div>
+
+      <!-- Right: Status explanation -->
+      <div class="card">
+        <div class="side-title">نتيجة المراجعة</div>
+        <div class="badge approved" id="badgeInfo">
+          <span>✅</span>
+          <span>تمت الموافقة على تغطية 50٪ من قيمة الطلب</span>
+        </div>
+
+        <div class="status-msg" id="statusMessage">
+          قامت شركة التأمين بالموافقة على تغطية <strong>50٪ من قيمة الطلب</strong>. 
+          المبلغ المطلوب سداده منك الآن هو <strong>1,000 جنيه</strong>. 
+          يمكنك إتمام الدفع من خلال صفحة الدفع لإكمال الطلب والشحن.
+        </div>
+
+        <div class="steps">
+          <div style="font-weight: 600; margin-bottom: 8px;">الخطوات التالية:</div>
+          <ol>
+            <li>إتمام دفع المبلغ المتبقي (1,000 جنيه)</li>
+            <li>تأكيد بيانات الشحن</li>
+            <li>سيتم تجهيز الطلب وإرساله خلال 2-3 أيام عمل</li>
+          </ol>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="payNowBtn" onclick="handlePayment()">
+            💳 ادفع الآن
+          </button>
+          <button class="secondary" onclick="window.location.href='order-tracking.html'">
+            📍 العودة إلى صفحة التتبع
+          </button>
+          <button class="secondary" onclick="window.print()">
+            🖨️ طباعة / حفظ PDF
+          </button>
+          <button class="secondary" onclick="window.location.href='support.html'">
+            💬 المساعدة والدعم
+          </button>
+        </div>
+
+        <p class="hint">
+          * يمكنك إتمام الدفع الآن أو في وقت لاحق من خلال رابط الدفع الذي تم إرساله لك.  
+          * لن يتم تجهيز الطلب للشحن حتى يتم إتمام الدفع.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Load order data
+    const orderData = JSON.parse(sessionStorage.getItem('orderData') || '{}');
+    const coverageData = JSON.parse(sessionStorage.getItem('coverageData') || '{}');
+    
+    // Default coverage data if not set
+    const defaultCoverage = {
+      coveragePercent: 50,
+      coverageAmount: 1000,
+      customerAmount: 1000,
+      isFullCoverage: false
+    };
+
+    const coverage = Object.keys(coverageData).length > 0 ? coverageData : defaultCoverage;
+
+    // Update order ID
+    if (orderData.orderId) {
+      document.getElementById('orderIdDisplay').textContent = '#' + orderData.orderId.slice(-5);
+    }
+
+    // Update national ID
+    if (orderData.nationalId) {
+      const masked = '****' + orderData.nationalId.slice(-4);
+      document.getElementById('nationalIdDisplay').textContent = masked;
+    }
+
+    // Update insurance company
+    if (orderData.insuranceCompany && orderData.insuranceCompany !== 'auto-detect') {
+      const companyNames = {
+        'medcare': 'MedCare',
+        'bupa': 'Bupa',
+        'axa': 'AXA',
+        'tawuniya': 'التعاونية',
+        'other': 'أخرى'
+      };
+      document.getElementById('insuranceCompanyDisplay').textContent = 
+        companyNames[orderData.insuranceCompany] || 'MedCare';
+    }
+
+    // Update total amount
+    const totalAmount = orderData.totalAmount || 2000;
+    document.getElementById('totalAmount').textContent = 
+      totalAmount.toLocaleString('ar-EG') + ' جنيه';
+
+    // Update coverage details
+    const coveragePercent = coverage.coveragePercent || 50;
+    const coverageAmount = coverage.coverageAmount || (totalAmount * coveragePercent / 100);
+    const customerAmount = coverage.customerAmount || (totalAmount - coverageAmount);
+    const isFullCoverage = coverage.isFullCoverage || (coveragePercent === 100);
+
+    document.getElementById('coveragePercent').textContent = 
+      `${coveragePercent}٪ من قيمة الطلب`;
+    document.getElementById('coverageAmount').textContent = 
+      coverageAmount.toLocaleString('ar-EG') + ' جنيه';
+    document.getElementById('customerAmount').textContent = 
+      customerAmount.toLocaleString('ar-EG') + ' جنيه';
+    document.getElementById('summaryValue').textContent = 
+      customerAmount > 0 ? customerAmount.toLocaleString('ar-EG') + ' جنيه' : 'لا شيء — التغطية كاملة';
+
+    // Update status based on coverage
+    if (isFullCoverage) {
+      document.getElementById('pillText').textContent = 'تمت الموافقة مع تغطية كاملة (100٪)';
+      document.getElementById('statusMessage').innerHTML = 
+        'قامت شركة التأمين بالموافقة على <strong>تغطية 100٪ من قيمة الطلب</strong>. ' +
+        'لا تحتاج لدفع أي مبالغ إضافية، وسنقوم بتجهيز الطلب للشحن وإبلاغك بتفاصيل التوصيل قريبًا.';
+      document.getElementById('statusMessage').classList.add('full-coverage');
+      document.getElementById('summaryRow').classList.add('full-coverage');
+      document.getElementById('summaryValue').textContent = 'لا شيء — التغطية كاملة';
+      document.getElementById('coverageBadge').classList.remove('partial');
+      document.getElementById('coverageBadge').classList.add('full');
+      document.getElementById('coverageBadge').innerHTML = '<span>🎉</span><span>تغطية كاملة: 100٪</span>';
+      document.getElementById('badgeInfo').innerHTML = 
+        '<span>🎉</span><span>تمت الموافقة على تغطية 100٪ من قيمة الطلب</span>';
+      document.getElementById('payNowBtn').textContent = '✅ تأكيد الشحن';
+      document.getElementById('payNowBtn').onclick = () => {
+        alert('تم تأكيد الشحن! سيتم تجهيز الطلب وإرساله خلال 2-3 أيام عمل.');
+      };
+    } else {
+      document.getElementById('coverageBadge').innerHTML = 
+        `<span>📊</span><span>تغطية جزئية: ${coveragePercent}٪</span>`;
+    }
+
+    // Set current date
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ar-EG', { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    });
+    document.getElementById('orderDateDisplay').textContent = `تاريخ الطلب: ${dateStr}`;
+
+    // Handle payment
+    function handlePayment() {
+      if (isFullCoverage) {
+        if (typeof Toast !== 'undefined') {
+          Toast.success('التغطية كاملة! لا يوجد مبلغ مطلوب للدفع. سيتم تجهيز الطلب للشحن.');
+        } else {
+          alert('التغطية كاملة! لا يوجد مبلغ مطلوب للدفع. سيتم تجهيز الطلب للشحن.');
+        }
+        return;
+      }
+
+      // Redirect to payment page
+      window.location.href = 'payment.html';
+    }
+
+    // Store coverage data for other pages
+    sessionStorage.setItem('coverageData', JSON.stringify({
+      coveragePercent,
+      coverageAmount,
+      customerAmount,
+      isFullCoverage
+    }));
+    sessionStorage.setItem('orderApproved', 'true');
+  </script>
+</body>
+</html>
+

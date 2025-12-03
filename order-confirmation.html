@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Order Confirmed - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js"></script>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="products.html" class="logo">
+        <span>👓</span>
+        <span>Cosmo Optical</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span class="order-pill" id="orderIdPill">Order #00000</span>
+        <a href="cart.html" class="cart-icon">
+          <span>🛒</span>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="confirmation-page">
+
+      <section class="success-section">
+        <div class="success-icon">✅</div>
+        <h1 class="success-title">Your Order Has Been Received!</h1>
+        <p class="success-message">
+          Thank you for choosing <strong>Cosmo Optical</strong>.
+          Your order has been received successfully and we are now reviewing your information with the insurance company to confirm coverage percentage and the amount you need to pay (if any).
+        </p>
+      </section>
+
+      <div class="highlight-box">
+        <div class="highlight-box-title">
+          <span>⏰</span>
+          <span>Current Order Status</span>
+        </div>
+        <div class="highlight-box-text">
+          <strong>Reviewing your information with the insurance company</strong><br />
+          We are now reviewing your information to confirm available coverage.
+          We will send you a message on your phone and email as soon as the review is complete.
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">National ID</div>
+          <div class="info-card-value" id="nationalIdDisplay">*********1234</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Insurance Company</div>
+          <div class="info-card-value" id="insuranceCompanyDisplay">MedCare</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Order Date</div>
+          <div class="info-card-value" id="orderDateDisplay">November 27, 2025</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Order Total</div>
+          <div class="info-card-value" id="totalAmountDisplay">2,000 SAR</div>
+        </div>
+      </div>
+
+      <div class="timeline-section">
+        <div class="timeline-title">
+          <span>Order Stages</span>
+          <span class="timeline-eta" id="etaText">Expected time: 3 to 24 hours</span>
+        </div>
+        <div class="timeline-steps">
+          <div class="step done">
+            <div class="step-number">✓</div>
+            <div class="step-title">1. Order Received</div>
+            <div class="step-desc">
+              Your information has been received and glasses/lenses details have been confirmed.
+            </div>
+            <div class="step-tag">Done</div>
+          </div>
+          <div class="step current" id="step2">
+            <div class="step-number">2</div>
+            <div class="step-title">2. Insurance Review</div>
+            <div class="step-desc" id="step2Desc">
+              Verifying coverage and insurance contribution percentage for the order value.
+            </div>
+            <div class="step-tag">In Progress</div>
+          </div>
+          <div class="step next" id="step3">
+            <div class="step-number">3</div>
+            <div class="step-title">3. Payment & Shipping Confirmation</div>
+            <div class="step-desc" id="step3Desc">
+              After approval, you will be notified of the final amount and shipping confirmation.
+            </div>
+            <div class="step-tag">Next Step</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notification-box">
+        <div class="notification-icon">🔔</div>
+        <div class="notification-text">
+          <strong>Important:</strong>
+          You don't need to wait on the website. You can close this page and we will notify you as soon as the review is complete via:
+          <br />• SMS message to your phone number
+          <br />• Email to your registered address
+          <br />• You can also track your order status through the tracking link that was sent to you
+        </div>
+      </div>
+
+      <div class="actions-section">
+        <div class="actions-title">What would you like to do now?</div>
+        <div class="actions-buttons">
+          <button class="btn btn-primary" onclick="window.location.href='order-tracking.html'">
+            📍 Track Order Status
+          </button>
+          <button class="btn btn-secondary" onclick="window.location.href='products.html'">
+            🏠 Back to Store
+          </button>
+          <button class="btn btn-secondary" onclick="window.location.href='faq.html'">
+            ❓ FAQ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update cart badge
+    updateCartBadge();
+
+    // Load order data from sessionStorage
+    const orderData = JSON.parse(sessionStorage.getItem('orderData') || '{}');
+    
+    // Update order ID in header
+    if (orderData.orderId) {
+      document.getElementById('orderIdPill').textContent = `Order #${orderData.orderId.slice(-5)}`;
+    }
+
+    if (orderData.nationalId) {
+      const masked = '****' + orderData.nationalId.slice(-4);
+      document.getElementById('nationalIdDisplay').textContent = masked;
+    }
+
+    if (orderData.insuranceCompany && orderData.insuranceCompany !== 'auto-detect') {
+      const companyNames = {
+        'medcare': 'MedCare',
+        'bupa': 'Bupa',
+        'axa': 'AXA',
+        'tawuniya': 'Tawuniya',
+        'other': 'Other'
+      };
+      document.getElementById('insuranceCompanyDisplay').textContent =
+        companyNames[orderData.insuranceCompany] || 'MedCare';
+    }
+
+    if (orderData.totalAmount) {
+      document.getElementById('totalAmountDisplay').textContent =
+        orderData.totalAmount.toLocaleString('en-US') + ' SAR';
+    }
+
+    // Set current date
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+    document.getElementById('orderDateDisplay').textContent = dateStr;
+  </script>
+</body>
+
+</html>

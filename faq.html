@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>الأسئلة الشائعة - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      color: #111827;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 16px;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      background: #f9fafb;
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      color: #6366f1;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 24px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 0 24px 20px;
+    }
+
+    .faq-answer-content {
+      color: #4b5563;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      color: #111827;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 24px;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #f9fafb;
+      border-color: #6366f1;
+      color: #6366f1;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      border: 2px solid #6366f1;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #312e81;
+    }
+
+    .contact-box p {
+      color: #4338ca;
+      margin-bottom: 16px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      padding: 10px 18px;
+      background: #6366f1;
+      color: #ffffff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .contact-link:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>❓ الأسئلة الشائعة</h1>
+      <p>إجابات على الأسئلة الأكثر شيوعًا حول الدفع عبر التأمين</p>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>كيف تعمل طريقة الدفع عبر التأمين؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          بعد اختيار طريقة الدفع عبر التأمين وإدخال بياناتك (رقم الهوية وتاريخ الميلاد)، 
+          نقوم بإرسال هذه المعلومات إلى شركة التأمين الخاصة بك للمراجعة. 
+          تستغرق هذه العملية عادة من 3 ساعات إلى 24 ساعة. 
+          بعد المراجعة، سنقوم بإبلاغك بنسبة التغطية المتاحة والمبلغ المطلوب دفعه (إن وجد).
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>ماذا لو لم أكن أعرف شركة التأمين الخاصة بي؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          لا مشكلة! يمكنك ترك حقل شركة التأمين فارغًا، وسنقوم بتحديدها تلقائيًا من خلال رقم الهوية الوطنية. 
+          هذا لا يؤثر على عملية المراجعة أو سرعتها.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>كم تستغرق عملية المراجعة؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          المدة المتوقعة هي من 3 ساعات إلى 24 ساعة عمل. 
+          قد تكون أسرع في بعض الحالات، أو قد تحتاج وقتًا أطول في حالات أخرى حسب شركة التأمين. 
+          سنقوم بإبلاغك فور انتهاء المراجعة عبر SMS والبريد الإلكتروني.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>ماذا يعني "تغطية جزئية" و "تغطية كاملة"؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          <strong>التغطية الكاملة (100%):</strong> يعني أن شركة التأمين ستغطي كامل قيمة الطلب، 
+          ولن تحتاج لدفع أي مبلغ إضافي. سيتم تجهيز الطلب للشحن مباشرة.<br/><br/>
+          <strong>التغطية الجزئية (مثل 50%):</strong> يعني أن شركة التأمين ستغطي جزءًا من قيمة الطلب فقط. 
+          ستحتاج لدفع المبلغ المتبقي لإكمال الطلب والشحن.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>هل يمكنني إلغاء الطلب بعد إرساله للتأمين؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          نعم، يمكنك إلغاء الطلب قبل أن تتم الموافقة عليه من شركة التأمين. 
+          للقيام بذلك، يرجى التواصل مع خدمة العملاء عبر الواتساب أو الهاتف. 
+          بعد الموافقة وإتمام الدفع، قد تنطبق شروط الإلغاء والاسترجاع حسب سياسة المتجر.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>ماذا لو تأخرت المراجعة أكثر من 24 ساعة؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          في حال تأخرت المراجعة أكثر من المدة المتوقعة، ننصحك بالتواصل مع خدمة العملاء. 
+          سنقوم بمتابعة الطلب مع شركة التأمين وإبلاغك بأي تحديثات. 
+          قد يكون التأخير بسبب تعقيدات في البيانات أو بسبب شركة التأمين نفسها.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>كيف يمكنني متابعة حالة طلبي؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          يمكنك متابعة حالة طلبك من خلال رابط التتبع الذي يتم إرساله لك عبر SMS والبريد الإلكتروني. 
+          يمكنك فتح هذا الرابط في أي وقت لمشاهدة آخر تحديثات الطلب. 
+          كما يمكنك الوصول لصفحة التتبع من صفحة تأكيد الطلب.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        <span>هل بياناتي آمنة؟</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          نعم، نحن نستخدم أحدث تقنيات التشفير لحماية بياناتك. 
+          يتم إرسال بيانات التأمين فقط إلى شركة التأمين المعتمدة عبر قنوات آمنة. 
+          لا نقوم بمشاركة بياناتك مع أي أطراف أخرى.
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h3>لم تجد إجابة لسؤالك؟</h3>
+      <p>فريق خدمة العملاء جاهز لمساعدتك في أي وقت</p>
+      <div class="contact-links">
+        <a href="support.html" class="contact-link">💬 تواصل معنا</a>
+        <a href="tel:+966500000000" class="contact-link">📞 اتصل بنا</a>
+        <a href="https://wa.me/966500000000" class="contact-link" target="_blank">📱 واتساب</a>
+      </div>
+    </div>
+
+    <a href="checkout.html" class="back-btn">
+      ← الرجوع إلى صفحة الدفع
+    </a>
+  </div>
+
+  <script>
+    function toggleFAQ(element) {
+      const faqItem = element.parentElement;
+      const isActive = faqItem.classList.contains('active');
+      
+      // Close all other items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        if (item !== faqItem) {
+          item.classList.remove('active');
+        }
+      });
+      
+      // Toggle current item
+      faqItem.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
+

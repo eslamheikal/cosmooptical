@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cart - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="products.html" class="logo">
+        <span>👓</span>
+        <span>Cosmo Optical</span>
+      </a>
+      <a href="cart.html" class="cart-icon">
+        <span>🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container" style="padding-top: 24px;">
+    <h1 class="page-title">Shopping Cart</h1>
+
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div class="cart-items" id="cartItems">
+        <!-- Items will be loaded here -->
+      </div>
+
+      <!-- Summary -->
+      <div class="cart-summary">
+        <h2 class="summary-title">Order Summary</h2>
+        <div class="summary-row">
+          <span class="summary-label">Items:</span>
+          <span class="summary-value" id="itemsCount">0</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Subtotal:</span>
+          <span class="summary-value" id="subtotal">0 SAR</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Shipping:</span>
+          <span class="summary-value">Free</span>
+        </div>
+        <div class="summary-total">
+          <span>Total:</span>
+          <span id="total">0 SAR</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" onclick="goToCheckout()">
+          Proceed to Checkout
+        </button>
+        <a href="products.html" class="continue-shopping">
+          ← Continue Shopping
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update cart badge when cart changes
+    function saveCartWithRender(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateQuantity(itemId, change) {
+      const cart = getCart();
+      const item = cart.find(i => i.id === itemId);
+      
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          removeItem(itemId);
+          return;
+        }
+        saveCartWithRender(cart);
+      }
+    }
+
+    function removeItem(itemId) {
+      const cart = getCart().filter(item => item.id !== itemId);
+      saveCartWithRender(cart);
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const itemsContainer = document.getElementById('cartItems');
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <div class="empty-cart-text">Your cart is empty</div>
+            <a href="products.html" class="checkout-btn" style="text-decoration: none; display: inline-block; width: auto; padding: 10px 20px;">
+              Browse Products
+            </a>
+          </div>
+        `;
+        document.getElementById('checkoutBtn').disabled = true;
+        updateSummary(0, 0);
+        return;
+      }
+
+      document.getElementById('checkoutBtn').disabled = false;
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="item-image">${item.image}</div>
+          <div class="item-info">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">${item.price.toLocaleString('en-US')} SAR</div>
+            <div class="item-actions">
+              <div class="quantity-control">
+                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                <span class="quantity-value">${item.quantity}</span>
+                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+              </div>
+              <button class="remove-btn" onclick="removeItem(${item.id})">🗑️ Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const total = calculateTotal();
+      const itemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      updateSummary(itemsCount, total);
+    }
+
+    function updateSummary(itemsCount, total) {
+      document.getElementById('itemsCount').textContent = itemsCount;
+      document.getElementById('subtotal').textContent = total.toLocaleString('en-US') + ' SAR';
+      document.getElementById('total').textContent = total.toLocaleString('en-US') + ' SAR';
+    }
+
+    function goToCheckout() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty');
+        return;
+      }
+
+      // Save cart data for checkout page
+      const totalAmount = calculateTotal();
+      const orderData = {
+        items: cart,
+        totalAmount: totalAmount,
+        itemCount: cart.reduce((sum, item) => sum + item.quantity, 0)
+      };
+      
+      sessionStorage.setItem('checkoutData', JSON.stringify(orderData));
+      window.location.href = 'checkout.html';
+    }
+
+    // Initialize
+    renderCart();
+    updateCartBadge();
+  </script>
+</body>
+</html>

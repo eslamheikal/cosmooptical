@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js"></script>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="products.html" class="logo">
+        <span>👓</span>
+        <span>Cosmo Optical</span>
+      </a>
+      <a href="cart.html" class="cart-icon">
+        <span>🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+    </div>
+  </header>
+
+
+  <div class="main-content container" style="padding-top: 24px;">
+    <!-- Left: Order Summary -->
+    <aside class="card summary-card">
+      <h2 class="card-title">Order Summary</h2>
+
+      <div id="orderItems" style="margin-bottom: 20px;">
+        <!-- Items will be loaded from cart -->
+      </div>
+
+      <div class="summary-divider" style="margin: 16px 0;"></div>
+
+      <div class="summary-item">
+        <span class="summary-item-label">Subtotal</span>
+        <span class="summary-item-value" id="subtotalValue">0 SAR</span>
+      </div>
+
+      <div class="summary-item" style="font-size: 13px; color: #6b7280; margin-top: -8px; margin-bottom: 12px;">
+        <span id="itemsCountText">0 items</span>
+      </div>
+
+      <div class="summary-item" id="shippingItem">
+        <span class="summary-item-label">Shipping</span>
+        <span class="summary-item-value" id="shippingValue">Free</span>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="totalAmount">0 SAR</span>
+      </div>
+
+      <button class="btn btn-primary checkout-submit-btn" style="margin-top: 15px;" id="submitBtn" disabled>
+        Place Order
+      </button>
+
+      <div class="faq-link">
+        <a href="faq.html">❓ FAQ</a>
+      </div>
+
+      <div class="info-box" id="paymentInfo" style="display: none; margin-top: 12px;">
+        <!-- Dynamic info based on payment method -->
+      </div>
+    </aside>
+
+    <!-- Right: Payment Forms -->
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 24px;">
+      <section class="card">
+        <h2 class="card-title">Payment Method</h2>
+
+        <!-- Payment Tabs -->
+        <div class="payment-tabs">
+          <label class="payment-tab" id="tab-online">
+            <input type="radio" name="payment" value="online" />
+            <div class="payment-tab-icon">💳</div>
+            <div class="payment-tab-label">Online Payment</div>
+          </label>
+
+          <label class="payment-tab" id="tab-cash">
+            <input type="radio" name="payment" value="cash" />
+            <div class="payment-tab-icon">💰</div>
+            <div class="payment-tab-label">Cash on Delivery</div>
+          </label>
+
+          <label class="payment-tab" id="tab-insurance">
+            <input type="radio" name="payment" value="insurance" />
+            <div class="payment-tab-icon">🏥</div>
+            <div class="payment-tab-label">Insurance Payment</div>
+            <div class="payment-tab-badge">New</div>
+          </label>
+        </div>
+
+        <!-- Online Payment Form -->
+        <div class="payment-form" id="onlineForm">
+          <h3 class="form-section-title">Credit Card Information</h3>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Card Number
+            </label>
+            <input type="text" class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+            <div class="form-hint">Enter your credit card number</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">
+                <span class="required">*</span>
+                Expiry Date
+              </label>
+              <input type="text" class="form-input" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">
+                <span class="required">*</span>
+                CVV
+              </label>
+              <input type="text" class="form-input" id="cardCVV" placeholder="123" maxlength="4" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Cardholder Name
+            </label>
+            <input type="text" class="form-input" id="cardName" placeholder="Name as it appears on the card" />
+          </div>
+
+
+          <div class="info-box">
+            <strong>Secure:</strong> All transactions are encrypted and protected. We will not save your credit card
+            information.
+          </div>
+        </div>
+
+        <!-- Cash on Delivery Form -->
+        <div class="payment-form" id="cashForm">
+          <h3 class="form-section-title">Personal Information</h3>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Full Name
+            </label>
+            <input type="text" class="form-input" id="deliveryName" placeholder="Enter full name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Phone Number
+            </label>
+            <input type="tel" class="form-input" id="deliveryPhone" placeholder="05xxxxxxxx" maxlength="10" />
+            <div class="form-hint">Phone number to contact you</div>
+          </div>
+
+
+          <div class="info-box">
+            <strong>Note:</strong> We will contact you on the provided phone number to confirm pickup or delivery time.
+          </div>
+        </div>
+
+        <!-- Insurance Form -->
+        <div class="payment-form" id="insuranceForm">
+          <h3 class="form-section-title">Insurance Information</h3>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              National ID Number
+            </label>
+            <input type="text" class="form-input" id="nationalId" placeholder="Enter ID number" maxlength="10" />
+            <div class="form-hint">Must be 10 digits</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Date of Birth
+            </label>
+            <input type="date" class="form-input" id="birthDate" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Insurance Company (Optional)
+            </label>
+            <select class="form-select" id="insuranceCompany">
+              <option value="">Select Insurance Company</option>
+              <option value="medcare">MedCare</option>
+              <option value="bupa">Bupa</option>
+              <option value="axa">AXA</option>
+              <option value="tawuniya">Tawuniya</option>
+              <option value="other">Other</option>
+            </select>
+            <div class="form-hint">If you're not sure, you can leave it blank and we'll detect it automatically</div>
+          </div>
+
+
+          <div class="info-box">
+            <strong>Important:</strong> After submitting your information, we will review it with your insurance
+            company.
+            This process may take 3 to 24 hours.
+            We will send you an SMS and email once the review is complete, including the coverage percentage and the
+            amount you need to pay (if any).
+          </div>
+        </div>
+      </section>
+
+      <!-- Delivery Method Section -->
+      <section class="card">
+        <h2 class="card-title">Delivery Method</h2>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="required">*</span>
+            Choose Delivery Method
+          </label>
+          <div style="display: flex; gap: 10px; margin-top: 6px;">
+            <label class="delivery-option selected" id="deliveryPickupLabel">
+              <input type="radio" name="deliveryMethod" value="pickup" id="deliveryPickup" checked>
+              <div class="delivery-option-title">🏪 Pickup</div>
+              <div class="delivery-option-desc">Pick up from store</div>
+            </label>
+            <label class="delivery-option" id="deliveryDeliveryLabel">
+              <input type="radio" name="deliveryMethod" value="delivery" id="deliveryDelivery">
+              <div class="delivery-option-title">🚚 Delivery</div>
+              <div class="delivery-option-desc">+30 SAR</div>
+            </label>
+          </div>
+        </div>
+
+        <div id="deliveryForm" style="display: none;">
+          <h3 class="form-section-title" style="margin-top: 20px;">Delivery Information</h3>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Full Name
+            </label>
+            <input type="text" class="form-input" id="deliveryFullName" placeholder="Enter full name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Phone Number
+            </label>
+            <input type="tel" class="form-input" id="deliveryPhoneNumber" placeholder="05xxxxxxxx" maxlength="10" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="required">*</span>
+              Full Address
+            </label>
+            <input type="text" class="form-input" id="deliveryFullAddress" placeholder="Enter full address" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">
+                <span class="required">*</span>
+                City
+              </label>
+              <select class="form-select" id="deliveryCitySelect">
+                <option value="">Select City</option>
+                <option value="riyadh">Riyadh</option>
+                <option value="jeddah">Jeddah</option>
+                <option value="dammam">Dammam</option>
+                <option value="khobar">Khobar</option>
+                <option value="makkah">Makkah</option>
+                <option value="medina">Medina</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">
+                Postal Code
+              </label>
+              <input type="text" class="form-input" id="deliveryPostalCode" placeholder="12345" maxlength="5" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    const paymentTabs = document.querySelectorAll('.payment-tab');
+    const onlineForm = document.getElementById('onlineForm');
+    const cashForm = document.getElementById('cashForm');
+    const insuranceForm = document.getElementById('insuranceForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const paymentInfo = document.getElementById('paymentInfo');
+
+    // Online payment inputs
+    const cardNumberInput = document.getElementById('cardNumber');
+    const cardExpiryInput = document.getElementById('cardExpiry');
+    const cardCVVInput = document.getElementById('cardCVV');
+    const cardNameInput = document.getElementById('cardName');
+
+    // Cash on delivery inputs
+    const deliveryNameInput = document.getElementById('deliveryName');
+    const deliveryPhoneInput = document.getElementById('deliveryPhone');
+
+    // Unified delivery inputs
+    const deliveryPickup = document.getElementById('deliveryPickup');
+    const deliveryDelivery = document.getElementById('deliveryDelivery');
+    const deliveryForm = document.getElementById('deliveryForm');
+    const deliveryPickupLabel = document.getElementById('deliveryPickupLabel');
+    const deliveryDeliveryLabel = document.getElementById('deliveryDeliveryLabel');
+    const deliveryFullNameInput = document.getElementById('deliveryFullName');
+    const deliveryPhoneNumberInput = document.getElementById('deliveryPhoneNumber');
+    const deliveryFullAddressInput = document.getElementById('deliveryFullAddress');
+    const deliveryCitySelect = document.getElementById('deliveryCitySelect');
+    const deliveryPostalCodeInput = document.getElementById('deliveryPostalCode');
+
+    // Insurance inputs
+    const nationalIdInput = document.getElementById('nationalId');
+    const birthDateInput = document.getElementById('birthDate');
+    const insuranceCompanySelect = document.getElementById('insuranceCompany');
+
+    let selectedPayment = 'cash'; // Default to cash on delivery
+    let deliveryMethod = 'pickup'; // Default to pickup
+
+    // Update shipping cost
+    function updateShippingCost() {
+      const shippingValue = document.getElementById('shippingValue');
+      if (deliveryMethod === 'delivery') {
+        shippingValue.textContent = '30 SAR';
+      } else {
+        shippingValue.textContent = 'Free';
+      }
+      updateTotal();
+    }
+
+    // Update total amount
+    function updateTotal() {
+      const checkoutData = JSON.parse(sessionStorage.getItem('checkoutData') || '{}');
+      const totalAmount = checkoutData.totalAmount || 2000;
+      const shippingCost = deliveryMethod === 'delivery' ? 30 : 0;
+      const finalTotal = totalAmount + shippingCost;
+      document.getElementById('totalAmount').textContent = finalTotal.toLocaleString('en-US') + ' SAR';
+    }
+
+    // Function to handle delivery method change
+    function handleDeliveryMethodChange(method) {
+      if (method === 'pickup') {
+        deliveryMethod = 'pickup';
+        deliveryForm.style.display = 'none';
+        deliveryPickupLabel.classList.add('selected');
+        deliveryDeliveryLabel.classList.remove('selected');
+        updateShippingCost();
+        validateForm();
+      } else {
+        deliveryMethod = 'delivery';
+        deliveryForm.style.display = 'block';
+        deliveryDeliveryLabel.classList.add('selected');
+        deliveryPickupLabel.classList.remove('selected');
+        updateShippingCost();
+        validateForm();
+      }
+    }
+
+    // Handle delivery method selection
+    deliveryPickup.addEventListener('change', () => {
+      if (deliveryPickup.checked) {
+        handleDeliveryMethodChange('pickup');
+      }
+    });
+
+    deliveryDelivery.addEventListener('change', () => {
+      if (deliveryDelivery.checked) {
+        handleDeliveryMethodChange('delivery');
+      }
+    });
+
+    // Function to show payment form
+    function showPaymentForm(paymentMethod) {
+      // Reset delivery method when switching payment methods
+      deliveryMethod = 'pickup';
+      deliveryPickup.checked = true;
+      deliveryDelivery.checked = false;
+      deliveryPickupLabel.classList.add('selected');
+      deliveryDeliveryLabel.classList.remove('selected');
+      deliveryForm.style.display = 'none';
+
+      updateShippingCost();
+      // Remove selected class from all tabs
+      paymentTabs.forEach(t => t.classList.remove('selected'));
+
+      // Add selected class to selected tab
+      const selectedTab = document.querySelector(`#tab-${paymentMethod}`);
+      if (selectedTab) {
+        selectedTab.classList.add('selected');
+      }
+
+      // Hide all forms
+      onlineForm.classList.remove('active');
+      cashForm.classList.remove('active');
+      insuranceForm.classList.remove('active');
+      paymentInfo.style.display = 'none';
+
+      // Show relevant form and info
+      if (paymentMethod === 'online') {
+        onlineForm.classList.add('active');
+        paymentInfo.innerHTML = '<strong>Secure:</strong> All transactions are encrypted and protected. We will not save your credit card information.';
+        paymentInfo.style.display = 'block';
+        validateForm();
+      } else if (paymentMethod === 'cash') {
+        cashForm.classList.add('active');
+        paymentInfo.innerHTML = '<strong>Note:</strong> We will contact you on the provided phone number to confirm delivery time.';
+        paymentInfo.style.display = 'block';
+        validateForm();
+      } else if (paymentMethod === 'insurance') {
+        insuranceForm.classList.add('active');
+        paymentInfo.innerHTML = '<strong>Note:</strong> After placing your order, your information will be sent to the insurance company for review. No amount will be charged until coverage is confirmed.';
+        paymentInfo.style.display = 'block';
+        validateForm();
+      }
+    }
+
+    // Handle payment tab selection
+    paymentTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        selectedPayment = tab.querySelector('input[type="radio"]').value;
+        showPaymentForm(selectedPayment);
+      });
+    });
+
+    // Initialize with cash on delivery as default
+    showPaymentForm('cash');
+
+    // Format card number
+    cardNumberInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+      e.target.value = formattedValue;
+      if (selectedPayment === 'online') {
+        validateOnlineForm();
+      }
+    });
+
+    // Format expiry date
+    cardExpiryInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+      }
+      e.target.value = value;
+      if (selectedPayment === 'online') {
+        validateOnlineForm();
+      }
+    });
+
+    // Only numbers for CVV
+    cardCVVInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+      if (selectedPayment === 'online') {
+        validateOnlineForm();
+      }
+    });
+
+    // Phone number validation
+    deliveryPhoneInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+      if (selectedPayment === 'cash') {
+        validateCashForm();
+      }
+    });
+
+    // National ID validation
+    nationalIdInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+      if (selectedPayment === 'insurance') {
+        validateInsuranceForm();
+      }
+    });
+
+    birthDateInput.addEventListener('change', () => {
+      if (selectedPayment === 'insurance') {
+        validateInsuranceForm();
+      }
+    });
+
+    // Validation functions
+    function validateDeliveryForm() {
+      if (deliveryMethod === 'delivery') {
+        const name = deliveryFullNameInput.value.trim();
+        const phone = deliveryPhoneNumberInput.value;
+        const address = deliveryFullAddressInput.value.trim();
+        const city = deliveryCitySelect.value;
+        return name.length > 0 && phone.length === 10 && address.length > 0 && city;
+      }
+      return true;
+    }
+
+    function validateOnlineForm() {
+      const cardNumber = cardNumberInput.value.replace(/\s/g, '');
+      const cardExpiry = cardExpiryInput.value;
+      const cardCVV = cardCVVInput.value;
+      const cardName = cardNameInput.value.trim();
+
+      const isValid = cardNumber.length >= 16 && cardExpiry.length === 5 && cardCVV.length >= 3 && cardName.length > 0;
+
+      return isValid && validateDeliveryForm();
+    }
+
+    function validateCashForm() {
+      // Always validate name and phone
+      const name = deliveryNameInput.value.trim();
+      const phone = deliveryPhoneInput.value;
+
+      const isValid = name.length > 0 && phone.length === 10;
+
+      return isValid && validateDeliveryForm();
+    }
+
+    function validateInsuranceForm() {
+      const nationalId = nationalIdInput.value.trim();
+      const birthDate = birthDateInput.value;
+
+      const isValid = nationalId.length === 10 && birthDate;
+
+      return isValid && validateDeliveryForm();
+    }
+
+    function validateForm() {
+      let isValid = false;
+      if (selectedPayment === 'online') {
+        isValid = validateOnlineForm();
+      } else if (selectedPayment === 'cash') {
+        isValid = validateCashForm();
+      } else if (selectedPayment === 'insurance') {
+        isValid = validateInsuranceForm();
+      }
+      submitBtn.disabled = !isValid;
+      return isValid;
+    }
+
+    // Add validation listeners
+    [cardNameInput, deliveryNameInput, nationalIdInput].forEach(input => {
+      input.addEventListener('input', () => {
+        validateForm();
+      });
+    });
+
+    [deliveryFullNameInput, deliveryFullAddressInput].forEach(input => {
+      input.addEventListener('input', () => {
+        validateForm();
+      });
+    });
+
+    [deliveryCitySelect].forEach(select => {
+      select.addEventListener('change', () => {
+        validateForm();
+      });
+    });
+
+    [deliveryPhoneInput, deliveryPhoneNumberInput].forEach(input => {
+      input.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '');
+        validateForm();
+      });
+    });
+
+    birthDateInput.addEventListener('change', () => {
+      validateForm();
+    });
+
+    // Load cart data
+    function loadCartData() {
+      const checkoutData = JSON.parse(sessionStorage.getItem('checkoutData') || '{}');
+      const cart = checkoutData.items || [];
+      const totalAmount = checkoutData.totalAmount || 0;
+
+      // Render order items
+      const itemsContainer = document.getElementById('orderItems');
+      let itemsCount = 0;
+      let subtotal = 0;
+
+      if (cart.length > 0) {
+        itemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        itemsContainer.innerHTML = cart.map(item => `
+          <div class="order-item-card" style="display: flex; gap: 12px; padding: 12px; background: #f9fafb; border-radius: 8px; margin-bottom: 12px;">
+            <div class="order-item-image" style="width: 60px; height: 60px; background: linear-gradient(135deg, #f8f9fa, #ffffff); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">
+              ${item.image || '👓'}
+            </div>
+            <div class="order-item-details" style="flex: 1; min-width: 0;">
+              <div class="order-item-name" style="font-weight: 600; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; line-height: 1.4;">
+                ${item.name}
+              </div>
+              <div class="order-item-meta" style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #6b7280;">
+                <span>Qty: ${item.quantity}</span>
+                <span>${item.price.toLocaleString('en-US')} SAR each</span>
+              </div>
+            </div>
+            <div class="order-item-total" style="font-weight: 600; font-size: 15px; color: #1a1a1a; text-align: right; min-width: 70px;">
+              ${(item.price * item.quantity).toLocaleString('en-US')} SAR
+            </div>
+          </div>
+        `).join('');
+      } else {
+        itemsCount = 2;
+        subtotal = 2000;
+        // Default items if no cart
+        itemsContainer.innerHTML = `
+          <div class="order-item-card" style="display: flex; gap: 12px; padding: 12px; background: #f9fafb; border-radius: 8px; margin-bottom: 12px;">
+            <div class="order-item-image" style="width: 60px; height: 60px; background: linear-gradient(135deg, #f8f9fa, #ffffff); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">
+              👓
+            </div>
+            <div class="order-item-details" style="flex: 1; min-width: 0;">
+              <div class="order-item-name" style="font-weight: 600; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; line-height: 1.4;">
+                Basic Glasses
+              </div>
+              <div class="order-item-meta" style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #6b7280;">
+                <span>Qty: 1</span>
+                <span>1,200 SAR each</span>
+              </div>
+            </div>
+            <div class="order-item-total" style="font-weight: 600; font-size: 15px; color: #1a1a1a; text-align: right; min-width: 70px;">
+              1,200 SAR
+            </div>
+          </div>
+          <div class="order-item-card" style="display: flex; gap: 12px; padding: 12px; background: #f9fafb; border-radius: 8px; margin-bottom: 12px;">
+            <div class="order-item-image" style="width: 60px; height: 60px; background: linear-gradient(135deg, #f8f9fa, #ffffff); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">
+              🔍
+            </div>
+            <div class="order-item-details" style="flex: 1; min-width: 0;">
+              <div class="order-item-name" style="font-weight: 600; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; line-height: 1.4;">
+                Lenses
+              </div>
+              <div class="order-item-meta" style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #6b7280;">
+                <span>Qty: 1</span>
+                <span>800 SAR each</span>
+              </div>
+            </div>
+            <div class="order-item-total" style="font-weight: 600; font-size: 15px; color: #1a1a1a; text-align: right; min-width: 70px;">
+              800 SAR
+            </div>
+          </div>
+        `;
+      }
+
+      // Update subtotal and items count
+      document.getElementById('subtotalValue').textContent = subtotal.toLocaleString('en-US') + ' SAR';
+      document.getElementById('itemsCountText').textContent = itemsCount + (itemsCount === 1 ? ' item' : ' items');
+
+      // Update total (will be updated by updateTotal function)
+      updateTotal();
+
+      return totalAmount || subtotal;
+    }
+
+    // Initialize
+    const orderTotal = loadCartData();
+    updateShippingCost();
+    updateCartBadge();
+
+    // Handle form submission
+    submitBtn.addEventListener('click', () => {
+      if (selectedPayment === null) {
+        alert('Please select a payment method');
+        return;
+      }
+
+      // Validate based on payment method
+      if (selectedPayment === 'online') {
+        if (!validateOnlineForm()) {
+          alert('Please enter all card information correctly');
+          return;
+        }
+      } else if (selectedPayment === 'cash') {
+        if (!validateCashForm()) {
+          alert('Please enter all delivery information');
+          return;
+        }
+      } else if (selectedPayment === 'insurance') {
+        if (!validateInsuranceForm()) {
+          alert('Please enter all required insurance information');
+          return;
+        }
+      }
+
+      // Simulate form submission
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+
+      setTimeout(() => {
+        const shippingCost = deliveryMethod === 'delivery' ? 30 : 0;
+        const finalTotal = orderTotal + shippingCost;
+
+        const orderData = {
+          paymentMethod: selectedPayment,
+          deliveryMethod: deliveryMethod,
+          totalAmount: orderTotal,
+          shippingCost: shippingCost,
+          finalTotal: finalTotal,
+          orderId: 'ORD-' + Date.now()
+        };
+
+        // Add payment-specific data
+        if (selectedPayment === 'online') {
+          orderData.cardNumber = cardNumberInput.value;
+          orderData.cardExpiry = cardExpiryInput.value;
+          orderData.cardName = cardNameInput.value;
+        } else if (selectedPayment === 'cash') {
+          // Cash on delivery always needs name and phone
+          orderData.customerName = deliveryNameInput.value;
+          orderData.customerPhone = deliveryPhoneInput.value;
+        } else if (selectedPayment === 'insurance') {
+          orderData.nationalId = nationalIdInput.value;
+          orderData.birthDate = birthDateInput.value;
+          orderData.insuranceCompany = insuranceCompanySelect.value || 'auto-detect';
+        }
+
+        // Add delivery information if delivery is selected
+        if (deliveryMethod === 'delivery') {
+          orderData.deliveryName = deliveryFullNameInput.value;
+          orderData.deliveryPhone = deliveryPhoneNumberInput.value;
+          orderData.deliveryAddress = deliveryFullAddressInput.value;
+          orderData.deliveryCity = deliveryCitySelect.value;
+          orderData.deliveryPostal = deliveryPostalCodeInput.value;
+        }
+
+        sessionStorage.setItem('orderData', JSON.stringify(orderData));
+
+        // Clear cart after order
+        localStorage.removeItem('cart');
+
+        // Redirect based on payment method
+        if (selectedPayment === 'insurance') {
+          window.location.href = 'loading.html';
+        } else {
+          // For online and cash, redirect to confirmation
+          window.location.href = 'order-confirmation.html';
+        }
+      }, 500);
+    });
+  </script>
+</body>
+
+</html>

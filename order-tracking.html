@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Track Your Order - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="products.html" class="logo">
+        <span>👓</span>
+        <span>Cosmo Optical</span>
+      </a>
+      <a href="cart.html" class="cart-icon">
+        <span>🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="tracking-page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>📍 Track Your Order #98231</h1>
+          <p>Follow your order status with the insurance company step by step</p>
+        </div>
+      </div>
+
+      <div class="tracking-content">
+        <!-- Left side: progress + timeline -->
+        <section class="tracking-panel">
+          <div class="panel-header">
+            <h2>Order Status</h2>
+            <div class="status-pill" id="statusPill">
+              <span class="status-dot"></span>
+              <span id="statusText">Under Review with Insurance Company</span>
+            </div>
+          </div>
+
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>Order Completion</span>
+              <span id="progressPercent">40%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="status-message" id="statusMessage">
+            Your order has been received and is currently being reviewed with the insurance company.  
+            You don't need to take any additional action at this time. We will notify you as soon as the review is complete.
+          </div>
+
+          <div class="tracking-timeline">
+            <div class="timeline-item done">
+              <div class="timeline-icon done">✓</div>
+              <div class="timeline-text">
+                <div class="timeline-title">Order Received</div>
+                <div class="timeline-meta" id="timeline1Meta">
+                  November 27, 2025 - 10:15 AM
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item" id="timelineItem2">
+              <div class="timeline-icon current" id="iconReview">⏳</div>
+              <div class="timeline-text">
+                <div class="timeline-title">Under Review with Insurance Company</div>
+                <div class="timeline-meta" id="reviewMeta">
+                  We're reviewing coverage and insurance contribution percentage for the glasses cost.
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item" id="timelineItem3">
+              <div class="timeline-icon" id="iconApprove">•</div>
+              <div class="timeline-text">
+                <div class="timeline-title" id="approveTitle">Awaiting Insurance Approval</div>
+                <div class="timeline-meta" id="approveMeta">
+                  The final amount to be paid will be determined after approval.
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item timeline-item-hidden" id="timelineItem4">
+              <div class="timeline-icon" id="iconShipping">•</div>
+              <div class="timeline-text">
+                <div class="timeline-title" id="shippingTitle">Ready for Shipping</div>
+                <div class="timeline-meta" id="shippingMeta">
+                  The order will be prepared for shipping after payment is completed.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="refresh-btn" onclick="location.reload()">
+            🔄 Refresh Status
+          </button>
+        </section>
+
+        <!-- Right side: summary + amounts + actions -->
+        <aside class="tracking-panel">
+          <div class="right-panel-title">Coverage & Payment Summary</div>
+
+          <div class="tracking-field">
+            <div class="field-label">Total Product Cost:</div>
+            <div class="field-value" id="totalAmount">2,000 SAR</div>
+          </div>
+
+          <div class="tracking-field">
+            <div class="field-label">Insurance Company:</div>
+            <div class="field-value" id="insuranceCompany">MedCare</div>
+          </div>
+
+          <div class="tracking-field">
+            <div class="field-label">Coverage Status:</div>
+            <div class="field-value" id="coverageState">Under Review</div>
+          </div>
+
+          <div class="tracking-field">
+            <div class="field-label">Insurance Contribution:</div>
+            <div class="field-value" id="coveragePercent">To be determined after review</div>
+          </div>
+
+          <div class="tracking-field">
+            <div class="field-label">Expected Amount from You:</div>
+            <div class="field-value" id="customerAmount">—</div>
+          </div>
+
+          <div class="tracking-badge info" id="badgeInfo">
+            <span class="badge-icon">ℹ️</span>
+            <span>No payment required at this time. We will contact you before deducting any amount.</span>
+          </div>
+
+          <div class="tracking-actions">
+            <button class="tracking-btn primary tracking-btn-hidden" id="viewInvoiceBtn" onclick="openInvoiceModal()">
+              📄 View Insurance Invoice
+            </button>
+            <button class="tracking-btn secondary" onclick="window.location.href='products.html'">
+              🏠 Back to Store
+            </button>
+          </div>
+
+          <p class="tracking-note">
+            * You can open this page anytime to track your order status.  
+            * If there's a delay in response, please contact customer service via WhatsApp or phone.
+            * The status will be updated automatically when the review is complete.
+          </p>
+          <div class="tracking-links">
+            <a href="faq.html" class="tracking-link">❓ FAQ</a>
+            <span class="tracking-link-separator">|</span>
+            <a href="support.html" class="tracking-link">💬 Help & Support</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div class="modal-overlay" id="invoiceModal" onclick="closeInvoiceModalOnOverlay(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeInvoiceModal()">×</button>
+      
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-logo"><span>👓</span></div>
+          <div class="modal-title-block">
+            <h1>Insurance Invoice</h1>
+            <p>Insurance review result and coverage details</p>
+          </div>
+        </div>
+        <div class="modal-header-right">
+          <div class="modal-pill approved" id="modalStatusPill">
+            <span class="modal-pill-dot"></span>
+            <span id="modalPillText">Approved with Partial Coverage (50%)</span>
+          </div>
+          <div>Order Number: <strong id="modalOrderIdDisplay">#98231</strong></div>
+          <div id="modalOrderDateDisplay">Order Date: November 27, 2025</div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-invoice">
+          <!-- Left: Invoice details -->
+          <div class="modal-card">
+            <div class="modal-tag">Invoice Details</div>
+
+            <div class="modal-line-item">
+              <span>National ID</span>
+              <span id="modalNationalIdDisplay">*********1234</span>
+            </div>
+            <div class="modal-line-item">
+              <span>Insurance Company</span>
+              <span id="modalInsuranceCompanyDisplay">MedCare</span>
+            </div>
+            <div class="modal-line-item">
+              <span>Product Total</span>
+              <span id="modalTotalAmount">2,000 SAR</span>
+            </div>
+
+            <div class="modal-divider"></div>
+
+            <div class="modal-line-item">
+              <span>Insurance Coverage</span>
+              <span id="modalCoveragePercent">50% of order value</span>
+            </div>
+            <div class="modal-line-item">
+              <span>Covered by Insurance</span>
+              <span id="modalCoverageAmount" style="color: #059669;">1,000 SAR</span>
+            </div>
+            <div class="modal-line-item">
+              <span>Amount Due from Customer</span>
+              <span id="modalCustomerAmount" style="color: #f59e0b;">1,000 SAR</span>
+            </div>
+
+            <div class="modal-highlight-row" id="modalSummaryRow">
+              <span>Total Due</span>
+              <span id="modalSummaryValue">1,000 SAR</span>
+            </div>
+
+            <div class="modal-coverage-badge partial" id="modalCoverageBadge">
+              <span>📊</span>
+              <span>Partial Coverage: 50%</span>
+            </div>
+          </div>
+
+          <!-- Right: Status explanation -->
+          <div class="modal-card">
+            <div class="modal-side-title">Review Result</div>
+            <div class="modal-badge approved" id="modalBadgeInfo">
+              <span>✅</span>
+              <span>Approved for 50% coverage of order value</span>
+            </div>
+
+            <div class="modal-status-msg" id="modalStatusMessage">
+              Your insurance company has approved <strong>50% coverage of the order value</strong>. 
+              The amount you need to pay now is <strong>1,000 SAR</strong>. 
+              You can complete the payment through the payment page to finish your order and shipping.
+            </div>
+
+            <div class="modal-steps">
+              <div style="font-weight: 600; margin-bottom: 8px;">Next Steps:</div>
+              <ol>
+                <li>Complete payment for the remaining amount (1,000 SAR)</li>
+                <li>Confirm shipping details</li>
+                <li>Order will be prepared and shipped within 2-3 business days</li>
+              </ol>
+            </div>
+
+            <div class="modal-actions">
+              <button class="modal-btn primary" id="modalPayNowBtn" onclick="handleModalPayment()">
+                💳 Pay Now
+              </button>
+              <button class="modal-btn secondary" onclick="closeInvoiceModal()">
+                📍 Close
+              </button>
+              <button class="modal-btn secondary" onclick="window.print()">
+                🖨️ Print / Save PDF
+              </button>
+              <button class="modal-btn secondary" onclick="window.location.href='support.html'">
+                💬 Help & Support
+              </button>
+            </div>
+
+            <p class="modal-hint">
+              * You can complete payment now or later through the payment link sent to you.  
+              * The order will not be prepared for shipping until payment is completed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Update cart badge
+    updateCartBadge();
+
+    // Load order data
+    const orderData = JSON.parse(sessionStorage.getItem('orderData') || '{}');
+    
+    if (orderData.orderId) {
+      document.getElementById('orderIdDisplay').textContent = '#' + orderData.orderId.slice(-5);
+    }
+
+    if (orderData.totalAmount) {
+      document.getElementById('totalAmount').textContent = 
+        orderData.totalAmount.toLocaleString('en-US') + ' SAR';
+    }
+
+    if (orderData.insuranceCompany && orderData.insuranceCompany !== 'auto-detect') {
+      const companyNames = {
+        'medcare': 'MedCare',
+        'bupa': 'Bupa',
+        'axa': 'AXA',
+        'tawuniya': 'Tawuniya',
+        'other': 'Other'
+      };
+      document.getElementById('insuranceCompany').textContent = 
+        companyNames[orderData.insuranceCompany] || 'MedCare';
+    }
+
+    // Simulate status check (in real app, this would be an API call)
+    const simulateApprovalBtn = document.getElementById('simulateApproval');
+    const statusPill = document.getElementById('statusPill');
+    const statusText = document.getElementById('statusText');
+    const statusMessage = document.getElementById('statusMessage');
+    const progressFill = document.getElementById('progressFill');
+    const progressPercent = document.getElementById('progressPercent');
+    const coverageState = document.getElementById('coverageState');
+    const coveragePercent = document.getElementById('coveragePercent');
+    const customerAmount = document.getElementById('customerAmount');
+    const badgeInfo = document.getElementById('badgeInfo');
+    const iconReview = document.getElementById('iconReview');
+    const iconApprove = document.getElementById('iconApprove');
+    const approveTitle = document.getElementById('approveTitle');
+    const approveMeta = document.getElementById('approveMeta');
+    const viewInvoiceBtn = document.getElementById('viewInvoiceBtn');
+    const timelineItem2 = document.getElementById('timelineItem2');
+    const timelineItem3 = document.getElementById('timelineItem3');
+
+    // Check if order is approved (in real app, check API)
+    const isApproved = sessionStorage.getItem('orderApproved') === 'true';
+
+    if (isApproved) {
+      updateToApprovedState();
+    }
+
+    function updateToApprovedState() {
+      statusText.textContent = 'Approved by Insurance Company';
+      statusPill.classList.add('approved');
+      statusPill.classList.remove('pending');
+      statusMessage.textContent = 
+        'Your insurance company has approved 50% coverage of the order value. You can now complete payment for the remaining amount and the order will be prepared for shipping.';
+      statusMessage.classList.add('approved');
+
+      progressFill.style.width = '100%';
+      progressFill.classList.add('full');
+      progressPercent.textContent = '100%';
+
+      coverageState.textContent = 'Approved';
+      coveragePercent.textContent = '50% of order value';
+      customerAmount.textContent = '1,000 SAR';
+
+      timelineItem2.classList.add('done');
+      iconReview.classList.remove('current');
+      iconReview.classList.add('done');
+      iconReview.textContent = '✓';
+
+      timelineItem3.classList.add('done');
+      iconApprove.classList.remove('current');
+      iconApprove.classList.add('done');
+      iconApprove.textContent = '✓';
+      approveTitle.textContent = 'Order Approved';
+      approveMeta.textContent = 'You can complete payment for the remaining amount to proceed with shipping.';
+
+      badgeInfo.className = 'tracking-badge success';
+      badgeInfo.innerHTML = 
+        '<span class="badge-icon">✅</span><span>You can now complete payment for shipping. No additional amount will be deducted without your consent.</span>';
+
+      viewInvoiceBtn.classList.remove('tracking-btn-hidden');
+    }
+
+    // Modal functions
+    function openInvoiceModal() {
+      const modal = document.getElementById('invoiceModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      updateModalContent();
+    }
+
+    function closeInvoiceModal() {
+      const modal = document.getElementById('invoiceModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeInvoiceModalOnOverlay(event) {
+      if (event.target === event.currentTarget) {
+        closeInvoiceModal();
+      }
+    }
+
+    function updateModalContent() {
+      const orderData = JSON.parse(sessionStorage.getItem('orderData') || '{}');
+      const coverageData = JSON.parse(sessionStorage.getItem('coverageData') || '{}');
+      
+      const defaultCoverage = {
+        coveragePercent: 50,
+        coverageAmount: 1000,
+        customerAmount: 1000,
+        isFullCoverage: false
+      };
+
+      const coverage = Object.keys(coverageData).length > 0 ? coverageData : defaultCoverage;
+      const totalAmount = orderData.totalAmount || 2000;
+      const coveragePercent = coverage.coveragePercent || 50;
+      const coverageAmount = coverage.coverageAmount || (totalAmount * coveragePercent / 100);
+      const customerAmount = coverage.customerAmount || (totalAmount - coverageAmount);
+      const isFullCoverage = coverage.isFullCoverage || (coveragePercent === 100);
+
+      // Update order ID
+      if (orderData.orderId) {
+        document.getElementById('modalOrderIdDisplay').textContent = '#' + orderData.orderId.slice(-5);
+      }
+
+      // Update national ID
+      if (orderData.nationalId) {
+        const masked = '****' + orderData.nationalId.slice(-4);
+        document.getElementById('modalNationalIdDisplay').textContent = masked;
+      }
+
+      // Update insurance company
+      if (orderData.insuranceCompany && orderData.insuranceCompany !== 'auto-detect') {
+        const companyNames = {
+          'medcare': 'MedCare',
+          'bupa': 'Bupa',
+          'axa': 'AXA',
+          'tawuniya': 'Tawuniya',
+          'other': 'Other'
+        };
+        document.getElementById('modalInsuranceCompanyDisplay').textContent = 
+          companyNames[orderData.insuranceCompany] || 'MedCare';
+      }
+
+      // Update total amount
+      document.getElementById('modalTotalAmount').textContent = 
+        totalAmount.toLocaleString('en-US') + ' SAR';
+
+      // Update coverage details
+      document.getElementById('modalCoveragePercent').textContent = 
+        `${coveragePercent}% of order value`;
+      document.getElementById('modalCoverageAmount').textContent = 
+        coverageAmount.toLocaleString('en-US') + ' SAR';
+      document.getElementById('modalCustomerAmount').textContent = 
+        customerAmount.toLocaleString('en-US') + ' SAR';
+      document.getElementById('modalSummaryValue').textContent = 
+        customerAmount > 0 ? customerAmount.toLocaleString('en-US') + ' SAR' : 'None — Full Coverage';
+
+      // Update status based on coverage
+      if (isFullCoverage) {
+        document.getElementById('modalPillText').textContent = 'Approved with Full Coverage (100%)';
+        document.getElementById('modalStatusMessage').innerHTML = 
+          'Your insurance company has approved <strong>100% coverage of the order value</strong>. ' +
+          'You don\'t need to pay any additional amounts. We will prepare your order for shipping and notify you of delivery details soon.';
+        document.getElementById('modalStatusMessage').classList.add('full-coverage');
+        document.getElementById('modalSummaryRow').classList.add('full-coverage');
+        document.getElementById('modalSummaryValue').textContent = 'None — Full Coverage';
+        document.getElementById('modalCoverageBadge').classList.remove('partial');
+        document.getElementById('modalCoverageBadge').classList.add('full');
+        document.getElementById('modalCoverageBadge').innerHTML = '<span>🎉</span><span>Full Coverage: 100%</span>';
+        document.getElementById('modalBadgeInfo').innerHTML = 
+          '<span>🎉</span><span>Approved for 100% coverage of order value</span>';
+        document.getElementById('modalPayNowBtn').textContent = '✅ Confirm Shipping';
+        document.getElementById('modalPayNowBtn').onclick = () => {
+          if (typeof Toast !== 'undefined') {
+            Toast.success('Shipping confirmed! Your order will be prepared and shipped within 2-3 business days.');
+          } else {
+            alert('Shipping confirmed! Your order will be prepared and shipped within 2-3 business days.');
+          }
+          closeInvoiceModal();
+        };
+      } else {
+        document.getElementById('modalCoverageBadge').innerHTML = 
+          `<span>📊</span><span>Partial Coverage: ${coveragePercent}%</span>`;
+      }
+
+      // Set current date
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      document.getElementById('modalOrderDateDisplay').textContent = `Order Date: ${dateStr}`;
+    }
+
+    function handleModalPayment() {
+      const coverageData = JSON.parse(sessionStorage.getItem('coverageData') || '{}');
+      const isFullCoverage = coverageData.isFullCoverage || false;
+      
+      if (isFullCoverage) {
+        return; // This case is handled by the onclick on the button itself
+      }
+
+      closeInvoiceModal();
+      window.location.href = 'payment.html';
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeInvoiceModal();
+      }
+    });
+
+    // Update last update time
+    function updateLastUpdateTime() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { 
+        hour: '2-digit', 
+        minute: '2-digit' 
+      });
+      document.getElementById('lastUpdate').textContent = `Last update: ${timeStr}`;
+    }
+
+    updateLastUpdateTime();
+    setInterval(updateLastUpdateTime, 60000); // Update every minute
+
+    // Show notification if order is approved
+    if (isApproved && !sessionStorage.getItem('approvalNotified')) {
+      setTimeout(() => {
+        if (typeof Toast !== 'undefined') {
+          Toast.success('Your order has been approved by the insurance company! You can now complete the payment.');
+          sessionStorage.setItem('approvalNotified', 'true');
+        }
+      }, 1000);
+    }
+  </script>
+  <script src="toast.js"></script>
+</body>
+</html>
+

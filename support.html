@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>المساعدة والدعم - Cosmo Optical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      color: #111827;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .contact-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .contact-card p {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    }
+
+    .info-section {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-section h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #111827;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .info-content h4 {
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .info-content p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      color: #111827;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #f9fafb;
+      border-color: #6366f1;
+      color: #6366f1;
+    }
+
+    .hours-box {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      border: 2px solid #6366f1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .hours-box strong {
+      color: #312e81;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>💬 المساعدة والدعم</h1>
+      <p>نحن هنا لمساعدتك في أي وقت</p>
+    </div>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <h3>واتساب</h3>
+        <p>تواصل معنا مباشرة عبر واتساب</p>
+        <a href="https://wa.me/966500000000" class="contact-link" target="_blank">
+          فتح المحادثة
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>الهاتف</h3>
+        <p>اتصل بنا على الرقم</p>
+        <a href="tel:+966500000000" class="contact-link">
+          +966 50 000 0000
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <h3>البريد الإلكتروني</h3>
+        <p>أرسل لنا بريد إلكتروني</p>
+        <a href="mailto:support@Cosmo Optical.com" class="contact-link">
+          support@Cosmo Optical.com
+        </a>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h2>⏰ ساعات العمل</h2>
+      <div class="hours-box">
+        <strong>خدمة العملاء متاحة:</strong><br/>
+        من السبت إلى الخميس: 9:00 صباحًا - 9:00 مساءً<br/>
+        الجمعة: 2:00 مساءً - 9:00 مساءً
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h2>❓ كيف يمكننا مساعدتك؟</h2>
+      
+      <div class="info-item">
+        <div class="info-icon">📋</div>
+        <div class="info-content">
+          <h4>متابعة الطلب</h4>
+          <p>إذا كنت تريد معرفة حالة طلبك أو لديك استفسار حول عملية المراجعة مع شركة التأمين</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">💳</div>
+        <div class="info-content">
+          <h4>مشاكل الدفع</h4>
+          <p>إذا واجهت أي مشكلة أثناء عملية الدفع أو تحتاج مساعدة في إتمام المعاملة</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">🏥</div>
+        <div class="info-content">
+          <h4>استفسارات التأمين</h4>
+          <p>إذا كان لديك أسئلة حول تغطية التأمين أو نسبة المساهمة أو المدة المتوقعة</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📦</div>
+        <div class="info-content">
+          <h4>الشحن والتوصيل</h4>
+          <p>إذا كنت تريد تحديث عنوان الشحن أو معرفة موعد التوصيل المتوقع</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">↩️</div>
+        <div class="info-content">
+          <h4>الإرجاع والاستبدال</h4>
+          <p>إذا كنت تريد إرجاع أو استبدال المنتج، يمكننا مساعدتك في ذلك</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h2>📚 موارد مفيدة</h2>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+        <a href="faq.html" class="contact-link" style="background: #f3f4f6; color: #111827;">
+          ❓ الأسئلة الشائعة
+        </a>
+        <a href="order-tracking.html" class="contact-link" style="background: #f3f4f6; color: #111827;">
+          📍 تتبع الطلب
+        </a>
+        <a href="checkout.html" class="contact-link" style="background: #f3f4f6; color: #111827;">
+          🛒 إتمام الطلب
+        </a>
+      </div>
+    </div>
+
+    <a href="checkout.html" class="back-btn">
+      ← الرجوع إلى الصفحة الرئيسية
+    </a>
+  </div>
+</body>
+</html>
+
